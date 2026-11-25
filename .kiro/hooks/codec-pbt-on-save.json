@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "codec-pbt-on-save",
+      "description": "Runs the Baudot codec unit and property-based tests whenever the agent saves a file in server/modem/.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])server[\\\\/]modem[\\\\/]",
+      "action": { "type": "command", "command": "npm run --if-present test:codec" },
+      "timeout": 90,
+      "enabled": true
+    }
+  ]
+}

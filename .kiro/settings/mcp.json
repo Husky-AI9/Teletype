@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "tty-lab": {
+      "command": "npm",
+      "args": ["run", "--silent", "mcp:tty-lab"],
+      "disabled": false,
+      "autoApprove": ["encode_tdd", "decode_tdd", "add_noise", "apply_drift", "simulate_collision"]
+    }
+  }
+}

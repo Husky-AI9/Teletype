@@ -1,0 +1,36 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Teletype Night Desk — cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Atkinson+Hyperlegible+Next:wght@400&display=swap">
+<style>
+html,body{margin:0;background:var(--void)}
+.cv{position:relative;width:960px;height:300px;overflow:hidden;background:var(--void)}
+.cv svg{position:absolute;inset:0}
+.signal{fill:var(--signal)} .live{fill:var(--live)} .spectre{fill:var(--spectre)} .ink{fill:var(--ink)}
+.hole{fill:var(--void)}
+.blk{rx:var(--radius-0)}
+.txt{position:absolute;left:40px;bottom:32px;max-width:440px}
+.name{font-family:var(--font-display);font-weight:800;font-size:72px;line-height:.95;letter-spacing:.01em;color:var(--ink);margin:0}
+.tag{font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink-muted);margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="cv">
+<svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+<!--
+blocks: signal 288x300 (6 x space-12) bleeding top and bottom; live 192x120; spectre 96x180; ink 96x84 (2 x space-12 wide). All radius-0.
+arrangement: one tall signal slab with three satellites stepped down the right edge, flush like HUD modules; ground shows between spectre and ink.
+pattern: literal motif, punched Baudot paper tape. The holes spell LTRS G A SP S K SP G A LTRS in five channels with the sprocket row, cut from the signal slab in void. Chosen because the whole system is built on that 5-bit code.
+scales: hole pitch space-6 (24px), hole r 7 and sprocket r 3 (discs), block sides multiples of space-12 (48px) and space-6 (24px), radius-0 corners.
+-->
+<rect class="signal blk" x="480" y="0" width="288" height="300"/>
+<rect class="live blk" x="768" y="0" width="192" height="120"/>
+<rect class="spectre blk" x="768" y="120" width="96" height="180"/>
+<rect class="ink blk" x="864" y="216" width="96" height="84"/>
+<circle class="hole" cx="516" cy="78" r="7"/><circle class="hole" cx="516" cy="102" r="7"/><circle class="hole" cx="516" cy="126" r="7"/><circle class="hole" cx="516" cy="174" r="7"/><circle class="hole" cx="516" cy="198" r="7"/><circle class="hole" cx="516" cy="150" r="3"/><circle class="hole" cx="540" cy="102" r="7"/><circle class="hole" cx="540" cy="174" r="7"/><circle class="hole" cx="540" cy="198" r="7"/><circle class="hole" cx="540" cy="150" r="3"/><circle class="hole" cx="564" cy="78" r="7"/><circle class="hole" cx="564" cy="102" r="7"/><circle class="hole" cx="564" cy="150" r="3"/><circle class="hole" cx="588" cy="126" r="7"/><circle class="hole" cx="588" cy="150" r="3"/><circle class="hole" cx="612" cy="78" r="7"/><circle class="hole" cx="612" cy="126" r="7"/><circle class="hole" cx="612" cy="150" r="3"/><circle class="hole" cx="636" cy="78" r="7"/><circle class="hole" cx="636" cy="102" r="7"/><circle class="hole" cx="636" cy="126" r="7"/><circle class="hole" cx="636" cy="174" r="7"/><circle class="hole" cx="636" cy="150" r="3"/><circle class="hole" cx="660" cy="126" r="7"/><circle class="hole" cx="660" cy="150" r="3"/><circle class="hole" cx="684" cy="102" r="7"/><circle class="hole" cx="684" cy="174" r="7"/><circle class="hole" cx="684" cy="198" r="7"/><circle class="hole" cx="684" cy="150" r="3"/><circle class="hole" cx="708" cy="78" r="7"/><circle class="hole" cx="708" cy="102" r="7"/><circle class="hole" cx="708" cy="150" r="3"/><circle class="hole" cx="732" cy="78" r="7"/><circle class="hole" cx="732" cy="102" r="7"/><circle class="hole" cx="732" cy="126" r="7"/><circle class="hole" cx="732" cy="174" r="7"/><circle class="hole" cx="732" cy="198" r="7"/><circle class="hole" cx="732" cy="150" r="3"/>
+</svg>
+<div class="txt"><p class="name">Teletype<br>Night Desk</p><p class="tag">Old hardware, new HUD, and a live line to the hearing world.</p></div>
+</div>
+</body>
+</html>

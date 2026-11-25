@@ -1,0 +1,17 @@
+{
+  // Purity check for server/guard (emergency-guard design.md, Testing Strategy).
+  // ECMAScript built-ins only: no @types/node and no DOM lib, so any Node or
+  // browser API used in the guard is a compile error. Tests are excluded because
+  // they run under Vitest on Node.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["server/guard/**/*.ts"],
+  "exclude": ["server/guard/**/*.test.ts"]
+}

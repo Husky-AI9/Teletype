@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "relay-verbatim-review",
+      "description": "Agent review (spends credits; off until the 4,000 credits arrive). After the agent saves relay, bridge or intent code, checks the change against verbatim-first, never-911 and tty-etiquette steering.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])server[\\\\/](relay|bridge|intents)[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the file you just saved against the steering files verbatim-first.md, never-911.md and tty-etiquette.md. List any line that could reword, drop or summarize content without the user's opt-in, skip the emergency guard, or break GA/SK etiquette. If there are none, reply with one line: 'Relay review: no issues.' Do not change any files in this step."
+      },
+      "enabled": false
+    }
+  ]
+}

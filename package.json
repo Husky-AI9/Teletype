@@ -1,0 +1,54 @@
+{
+  "name": "teletype",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Keeps TTY text telephones connected: TTY to SMS bridge and AI voice relay.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:codec": "vitest run --passWithNoTests server/modem",
+    "test:minimodem": "vitest run tests/minimodem.test.ts",
+    "test:golden": "vitest run tests/golden-audio.test.ts",
+    "test": "vitest run --exclude \"**/*.slow.test.ts\"",
+    "test:codec:slow": "vitest run tests/noise-1000.slow.test.ts",
+    "test:guard": "vitest run --passWithNoTests server/guard server/twilio tests/guard",
+    "modem": "tsx server/modem/cli.ts",
+    "emulator:dev": "vite --config emulator/vite.config.ts",
+    "emulator:build": "vite build --config emulator/vite.config.ts",
+    "test:emulator": "vitest run --project emulator",
+    "test:e2e": "playwright test -c emulator/playwright.config.ts",
+    "test:mcp": "vitest run --project node mcp",
+    "mcp:tty-lab": "tsx mcp/tty-lab/src/index.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.guard.json && tsc --noEmit -p emulator/tsconfig.json && tsc --noEmit -p emulator/e2e/tsconfig.json && tsc --noEmit -p mcp/tty-lab/tsconfig.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.8",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "axe-core": "4.14.0",
+    "fast-check": "4.10.2",
+    "jsdom": "31.0.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "5.3.0",
+    "@fontsource/atkinson-hyperlegible-next": "5.3.0",
+    "@fontsource/big-shoulders-display": "5.3.0",
+    "@fontsource/courier-prime": "5.3.0",
+    "@fontsource/vt323": "5.3.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  }
+}

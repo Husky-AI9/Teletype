@@ -1,0 +1,25 @@
+# Dependencies and builds
+node_modules/
+dist/
+test-results/
+playwright-report/
+build/
+coverage/
+.vite/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local audio captures (fixtures/audio is committed; raw captures are not)
+captures/
+*.local.wav
+# tty-lab MCP server output (generated WAVs)
+mcp/tty-lab/out/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+
+# NOTE: .kiro/ must stay committed. The hackathon rules require it at the repo root.

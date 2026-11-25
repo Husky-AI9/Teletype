@@ -1,0 +1,19 @@
+<!-- @dsCard group="Readouts" height=200 subtitle="Single-line display with ghost cells" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>LcdDisplay — preview</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;700&family=VT323&display=swap">
+<style>html,body{margin:0;background:var(--void)} body{padding:28px 24px}</style>
+</head>
+<body class="tt-root">
+<div class="tt-stack" style="max-width:560px">
+<div class="tt-lcd" role="status" aria-label="Display">
+  <span class="tt-lcd__ghost" aria-hidden="true">88888888888888888888</span>
+  <span class="tt-lcd__text">TO SAM HI ITS GRAN<span class="tt-lcd__cursor" aria-hidden="true"></span></span>
+</div>
+<div class="tt-row" style="gap:16px">
+  <div class="tt-lcd tt-lcd--sm" style="min-width:140px"><span class="tt-lcd__ghost" aria-hidden="true">88 888</span><span class="tt-lcd__text">45 WPM</span></div>
+  <div class="tt-lcd tt-lcd--sm" style="min-width:160px;--tt-static:1"><span class="tt-lcd__ghost" aria-hidden="true">888 88</span><span class="tt-lcd__text">SNR 07</span><span class="tt-lcd__static" aria-hidden="true"></span></div>
+</div>
+</div>
+</body>
+</html>

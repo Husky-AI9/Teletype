@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "emergency-guard-check",
+      "description": "Runs the emergency-guard tests whenever the agent saves a file on any path that could place, relay or route a call or message. A red result means some path could reach an emergency number.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])server[\\\\/](intents|relay|bridge|guard|twilio)[\\\\/]",
+      "action": { "type": "command", "command": "npm run --if-present test:guard" },
+      "timeout": 90,
+      "enabled": true
+    }
+  ]
+}

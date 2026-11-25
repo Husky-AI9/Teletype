@@ -1,0 +1,16 @@
+Teletype Night Desk — UI kit export
+
+Open teletype-prototype.html in a browser to try the full working site (one self-contained file).
+
+Files
+  README.md                 The brand book: rules for colour, type, layout, motion, accessibility.
+  tokens.json               All design tokens (3 themes: dark, light, contrast).
+  tokens.css                The same tokens as CSS custom properties.
+  components/bundle.css     All component styles (.tt-*). Load after tokens.css.
+  components/<Name>/        README.md (how to use it) + preview.html (open in a browser).
+  teletype-prototype.html   The working example website.
+
+To use in the emulator (e.g. via a Kiro spec): copy tokens.css and components/bundle.css into
+emulator/src/styles/, load the Google Fonts link from README.md, wrap the app in
+<div class="tt-root tt-desk">, and build screens from the component READMEs.
+

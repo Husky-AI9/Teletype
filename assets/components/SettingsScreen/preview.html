@@ -1,0 +1,46 @@
+<!-- @dsCard group="Example pages" height=1040 width=1280 page subtitle="Finish, print style, pacing, contacts and privacy" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Settings screen — preview</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;700&family=Courier+Prime:wght@700&family=VT323&display=swap">
+<style>html,body{margin:0;background:var(--void)} body{padding:32px}
+.pg-top{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.pg-name{font-family:var(--font-display);font-weight:800;font-size:56px;line-height:52px;letter-spacing:.02em;margin:0;color:var(--ink)}
+.pg-name b{color:var(--signal);font-weight:800}
+.pg-right{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;align-items:start}.set-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.set-list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:var(--paper);color:var(--paper-ink);box-shadow:inset 0 0 0 1px var(--paper-mark)}.set-list b{display:block;font-family:var(--font-print);font-size:20px;letter-spacing:.04em}.set-sub{display:block;font-size:14px;line-height:20px;color:var(--paper-ink)}.set-notes{margin:0 0 16px;padding-left:20px;display:grid;gap:8px}</style>
+</head>
+<body class="tt-root">
+<header class="pg-top"><h1 class="pg-name"><b>TELE</b>TYPE</h1><div class="pg-right"><span class="tt-dymo">Settings</span><div class="tt-themes" role="group" aria-label="Theme"><button class="tt-themes__btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button><button class="tt-themes__btn" type="button" data-set-theme="light" aria-pressed="false">Light</button><button class="tt-themes__btn" type="button" data-set-theme="contrast" aria-pressed="false">High contrast</button></div></div></header><div class="set-grid">
+<section class="tt-module" aria-labelledby="s1"><h2 class="tt-module__tab" id="s1">Display</h2><span class="tt-module__meta">MODE</span><div class="tt-stack">
+<fieldset class="tt-selector"><legend>Finish</legend>
+<label class="tt-selector__opt"><input type="radio" name="theme" value="dark" checked><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Dark</span><span class="tt-selector__hint">Black plastic</span></label>
+<label class="tt-selector__opt"><input type="radio" name="theme" value="light"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Light</span><span class="tt-selector__hint">Beige plastic</span></label>
+<label class="tt-selector__opt"><input type="radio" name="theme" value="contrast"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">High contrast</span><span class="tt-selector__hint">7:1 text</span></label></fieldset>
+<fieldset class="tt-selector"><legend>Print style</legend>
+<label class="tt-selector__opt"><input type="radio" name="print" value="classic" checked><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Classic</span><span class="tt-selector__hint">Impact printer</span></label>
+<label class="tt-selector__opt"><input type="radio" name="print" value="clear"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Clear</span><span class="tt-selector__hint">Hyperlegible</span></label></fieldset>
+<div class="tt-row" style="gap:28px"><button class="tt-toggle" type="button" role="switch" aria-checked="false"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Large print</span><span class="tt-toggle__state">OFF</span></span></button><button class="tt-toggle" type="button" role="switch" aria-checked="true"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Printing animation</span><span class="tt-toggle__state">ON</span></span></button></div>
+</div></section>
+<section class="tt-module" aria-labelledby="s2"><h2 class="tt-module__tab" id="s2">Pacing</h2><span class="tt-module__meta">BRAILLE</span><div class="tt-stack">
+<div class="tt-fader"><div class="tt-fader__head"><label class="tt-fader__label" for="wpm">Print speed</label><output class="tt-fader__readout" for="wpm" id="wpm-out">15 WPM</output></div><input type="range" id="wpm" min="10" max="45" value="15" aria-describedby="wpm-help" oninput="document.getElementById('wpm-out').textContent=this.value+' WPM'"><div class="tt-fader__scale" aria-hidden="true"><span>10</span><span>BRAILLE 15</span><span>30</span><span>45</span></div><p class="tt-fader__help" id="wpm-help" style="margin:0">How fast text prints on your paper. Nothing is skipped at any speed.</p></div>
+<fieldset class="tt-selector"><legend>Reading profile</legend>
+<label class="tt-selector__opt"><input type="radio" name="profile" value="standard"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Standard</span><span class="tt-selector__hint">Steady speed</span></label>
+<label class="tt-selector__opt"><input type="radio" name="profile" value="braille" checked><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Braille</span><span class="tt-selector__hint">Pauses at sentence ends</span></label></fieldset>
+<button class="tt-toggle" type="button" role="switch" aria-checked="false"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Catch-up summaries</span><span class="tt-toggle__state">OFF</span></span></button>
+</div></section>
+<section class="tt-module tt-module--hearing" aria-labelledby="s3"><h2 class="tt-module__tab" id="s3">Trusted contacts</h2><p style="margin:0 0 16px;color:var(--ink-muted)">Only these people can text you, and you can only text them.</p>
+<ul class="set-list"><li><span><b>SAM</b><span class="set-sub">Grandson · ***-***-1234</span></span><button class="tt-key tt-key--named" type="button">Remove</button></li><li><span><b>PHARMACY</b><span class="set-sub">Calls only · ***-***-0190</span></span><button class="tt-key tt-key--named" type="button">Remove</button></li></ul>
+<button class="tt-key tt-key--wide" type="button" style="margin-top:16px">Add contact</button></section>
+<section class="tt-module" aria-labelledby="s4"><h2 class="tt-module__tab" id="s4">Privacy</h2>
+<ul class="set-notes"><li>Call audio is never recorded.</li><li>Waiting messages are encrypted and deleted after 7 days.</li><li>Phone numbers are masked everywhere except your contact list.</li><li>Every relayed call starts with: "This is an automated text relay call for a deaf caller."</li></ul>
+<span class="tt-chip">Prototype · not FCC certified</span></section>
+</div>
+<script>
+(function(){var root=document.documentElement;
+function set(t){root.setAttribute('data-theme',t);document.querySelectorAll('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-theme')===t));});document.querySelectorAll('input[name=theme]').forEach(function(r){r.checked=(r.value===t);});}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set-theme]');if(b)set(b.getAttribute('data-set-theme'));var g=e.target.closest('.tt-toggle');if(g){var on=g.getAttribute('aria-checked')!=='true';g.setAttribute('aria-checked',String(on));var st=g.querySelector('.tt-toggle__state');if(st)st.textContent=on?'ON':'OFF';}});
+document.addEventListener('change',function(e){if(e.target.name==='theme')set(e.target.value);});
+set(root.getAttribute('data-theme')||'dark');})();
+</script>
+</body>
+</html>

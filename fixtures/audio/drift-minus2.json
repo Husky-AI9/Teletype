@@ -1,0 +1,8 @@
+{
+  "generator": "teletype/tests/generate-fixtures.ts",
+  "sampleRate": 8000,
+  "snrDb": null,
+  "driftPct": -0.02,
+  "seed": 2882400035,
+  "date": "2026-11-06"
+}

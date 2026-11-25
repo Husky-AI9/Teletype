@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Home · Teletype</title>
+    <script>
+      // Apply a saved theme before first paint. "auto" (or nothing saved) leaves
+      // data-theme unset, so tokens.css follows prefers-color-scheme.
+      try {
+        var t = localStorage.getItem('tt.theme');
+        if (t === 'dark' || t === 'light' || t === 'contrast') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* storage blocked: follow the system */ }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

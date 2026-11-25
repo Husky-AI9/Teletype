@@ -1,0 +1,13 @@
+<!-- @dsCard group="Controls" height=110 subtitle="Hardware switch with a written state" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Toggle — preview</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;700&family=VT323&display=swap">
+<style>html,body{margin:0;background:var(--void)} body{padding:28px 24px}</style>
+</head>
+<body class="tt-root">
+<div class="tt-row" style="gap:32px">
+  <button class="tt-toggle" type="button" role="switch" aria-checked="true" onclick="var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);this.querySelector('.tt-toggle__state').textContent=on?'ON':'OFF'"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Audible tones</span><span class="tt-toggle__state">ON</span></span></button>
+  <button class="tt-toggle" type="button" role="switch" aria-checked="false" onclick="var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);this.querySelector('.tt-toggle__state').textContent=on?'ON':'OFF'"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Printing animation</span><span class="tt-toggle__state">OFF</span></span></button>
+</div>
+</body>
+</html>

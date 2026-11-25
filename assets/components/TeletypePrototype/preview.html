@@ -1,0 +1,577 @@
+<!-- @dsCard group="Example pages" height=1500 width=1280 page subtitle="The working prototype: home, emulator with real Baudot tones, Sam's phone, how it works, settings" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Teletype prototype — preview</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;700&family=Courier+Prime:wght@700&family=VT323&display=swap">
+<style>
+html,body{margin:0;background:var(--void)}
+/* Layout concept: a desk you walk up to. One job per page; the machine is always the biggest thing on the TTY page. */
+html, body { background: var(--void); }
+body { color: var(--ink); }
+.app { min-height: 100%; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+/* Top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 12px max(16px, env(safe-area-inset-left, 0px)); background: var(--tt-grain), var(--void); border-bottom: 1px solid var(--desk-rule); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--void); }
+.bar__in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 30px; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.brand b { color: var(--signal); }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.nav a { display: inline-flex; align-items: center; padding: 7px 12px; border-radius: var(--radius-key); border: 1px solid var(--keycap-skirt); border-bottom-width: 4px; background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 40%), var(--keycap); color: var(--keycap-ink); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; box-shadow: var(--shadow-key); }
+.nav a[aria-current="page"] { transform: translateY(3px); border-bottom-width: 1px; }
+.nav a.nav__go { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 40%), var(--signal); color: var(--on-signal); }
+.view { padding-top: 32px; }
+.view[hidden] { display: none !important; }
+.foot { max-width: 1240px; margin: 56px auto 0; padding-top: 18px; border-top: 1px solid var(--desk-rule); display: flex; gap: 12px 24px; flex-wrap: wrap; justify-content: space-between; color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+
+/* Shared type */
+.eyebrow { margin: 0 0 14px; }
+.h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(48px, 7vw, 84px); line-height: .92; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4vw, 40px); line-height: 1; letter-spacing: .02em; margin: 0 0 8px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 28px; color: var(--ink-muted); max-width: 36em; margin: 18px 0 0; }
+.lede b, .cmd { font-family: var(--font-print); font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+.muted { color: var(--ink-muted); }
+.section { margin-top: 72px; }
+.section__head { display: grid; gap: 4px; margin-bottom: 24px; max-width: 46em; }
+
+/* Home */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+.cta .tt-key { text-decoration: none; padding-inline: 20px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.step__n { font-family: var(--font-lcd); font-size: 22px; color: var(--lcd-ink); background: var(--lcd-glass); padding: 0 8px; border-radius: 3px; }
+.step h3 { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 28px; margin: 12px 0 6px; }
+.step p { margin: 0 0 16px; color: var(--ink-muted); }
+.who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.who li { padding: 18px; background: var(--paper); color: var(--paper-ink); box-shadow: inset 0 0 0 1px var(--paper-mark); }
+.who b { display: block; font-family: var(--font-print); font-size: 19px; line-height: 24px; margin-bottom: 6px; }
+.safe { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 24px; background: var(--paper); color: var(--paper-ink); box-shadow: inset 0 0 0 1px var(--paper-mark); }
+.safe p { margin: 0; }
+.safe__mark { font-family: var(--font-display); font-weight: 800; font-size: 30px; border: 2px solid var(--paper-ink); padding: 2px 10px; }
+
+/* TTY page */
+.emu { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 32px; align-items: start; }
+.side { display: grid; gap: 24px; position: sticky; top: 88px; }
+.emu__intro { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.emu__intro p { margin: 6px 0 0; color: var(--ink-muted); max-width: 40em; }
+.lcd-input { position: relative; width: 100%; background: transparent; border: 0; padding: 0; color: var(--lcd-ink); font-family: var(--font-lcd); font-size: 34px; line-height: 34px; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 0 8px rgba(205,238,85,.45); caret-color: var(--lcd-ink); }
+.lcd-input::placeholder { color: var(--lcd-ghost); opacity: 1; }
+.tt-root .lcd-input:focus-visible { outline: none; box-shadow: none; }
+.tt-lcd:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-outer); }
+.kb { display: grid; gap: 7px; }
+.kb-row { display: flex; justify-content: center; gap: 7px; padding-left: var(--off, 0px); }
+.tries { display: grid; gap: 8px; }
+.try { display: grid; gap: 2px; text-align: left; padding: 10px 14px; background: var(--paper); color: var(--paper-ink); border: 0; box-shadow: inset 0 0 0 1px var(--paper-mark); cursor: pointer; font: inherit; }
+.try b { font-family: var(--font-print); font-size: 18px; letter-spacing: .02em; }
+.try span { font-size: 14px; line-height: 20px; }
+.try:hover { box-shadow: inset 0 0 0 2px var(--paper-ink); }
+/* The machine never changes size: paper, screens and lamps have fixed boxes; content scrolls inside them. */
+.tt-device--fixed { position: relative; }
+#tape-paper, #tape-paper.tt-tape__paper { height: 330px; max-height: none; overflow-y: auto; scroll-behavior: smooth; }
+.side .tt-crt__screen { height: 330px; min-height: 0; max-height: none; overflow-y: auto; }
+#mirror-paper { height: 360px; max-height: none; overflow-y: auto; }
+.lamps { display: grid; gap: 12px; width: 11em; }
+.lamps .tt-lamp { white-space: nowrap; }
+#banner-slot { position: absolute; z-index: 4; top: 14px; left: 14px; right: 14px; }
+#banner-slot:empty { display: none; }
+#banner-slot .tt-emergency { box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.demo-chip { margin-top: 4px; }
+
+/* Sam page */
+.sam { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.phone { border-radius: 36px; padding: 14px; background: var(--keycap); box-shadow: var(--shadow-body); }
+.phone__screen { border-radius: 26px; overflow: hidden; background: var(--chassis); display: grid; grid-template-rows: auto 1fr auto; height: 560px; }
+.phone__top { padding: 14px 18px; border-bottom: 1px solid var(--hairline); display: grid; gap: 2px; }
+.phone__top b { font-size: 17px; }
+.phone__top span { font-size: 13px; color: var(--ink-muted); }
+.thread { overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.bub { max-width: 80%; padding: 9px 13px; border-radius: 16px; font-size: 16px; line-height: 22px; }
+.bub--in { align-self: flex-start; background: var(--bezel); color: var(--ink); border-bottom-left-radius: 4px; }
+.bub--out { align-self: flex-end; background: var(--spectre); color: var(--on-spectre); border-bottom-right-radius: 4px; }
+.bub small { display: block; font-size: 11px; opacity: .8; margin-top: 2px; }
+.compose { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--hairline); }
+.compose input { flex: 1; min-width: 0; border-radius: 20px; border: 1px solid var(--edge); background: var(--void); color: var(--ink); font: inherit; padding: 9px 14px; }
+.compose button { border-radius: 20px; border: 0; background: var(--spectre); color: var(--on-spectre); font-weight: 700; padding: 0 16px; cursor: pointer; font-size: 15px; }
+.mirror .tt-tape__paper { max-height: 20em; }
+
+/* How page */
+.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+.node { position: relative; padding: 18px 16px; background: var(--tt-grain), var(--plastic); box-shadow: var(--shadow-body); border-radius: 10px; margin-right: 26px; }
+.node:last-child { margin-right: 0; }
+.node:not(:last-child)::after { content: ""; position: absolute; right: -24px; top: 50%; width: 20px; height: 2px; background: var(--signal); }
+.node:not(:last-child)::before { content: ""; position: absolute; right: -25px; top: calc(50% - 5px); border: 6px solid transparent; border-left-color: var(--signal); border-right: 0; }
+.node h3 { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 24px; margin: 12px 0 6px; }
+.node p { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.node .tt-lcd--sm { display: inline-block; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.rules p { margin: 0 0 10px; }
+
+/* Settings page */
+.set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; align-items: start; }
+.set-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.set-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 14px; background: var(--paper); color: var(--paper-ink); box-shadow: inset 0 0 0 1px var(--paper-mark); }
+.set-list b { display: block; font-family: var(--font-print); font-size: 20px; letter-spacing: .04em; }
+.set-sub { display: block; font-size: 14px; line-height: 20px; }
+.set-notes { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 8px; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero, .emu, .sam { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+  .steps, .rules { grid-template-columns: minmax(0, 1fr); }
+  .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .path { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .node { margin-right: 0; }
+  .node:not(:last-child)::after { right: auto; left: 32px; top: auto; bottom: -22px; width: 2px; height: 18px; }
+  .node:not(:last-child)::before { right: auto; left: 27px; top: auto; bottom: -27px; border: 6px solid transparent; border-top-color: var(--signal); border-bottom: 0; }
+  .set-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .nav { margin-left: 0; width: 100%; }
+  .nav a { padding: 6px 9px; font-size: 12px; }
+  .tt-device { padding: 16px 12px 12px; }
+  .tt-device__keys { padding: 10px 6px; }
+  .kb, .kb-row { gap: 4px; }
+  .kb-row { padding-left: 0; }
+  .tt-key { min-width: 0; flex: 1 1 0; min-height: 44px; padding: 8px 2px 5px; font-size: 15px; }
+  .tt-key__legend { font-size: 9px; right: 3px; }
+  .tt-key--wide { flex: 3 1 0; min-width: 0; }
+  .tt-key--ga, .tt-key--sk { flex: 1.5 1 0; min-width: 0; font-size: 18px; }
+  .tt-tape__paper { padding-inline: 38px; font-size: 18px; }
+  #tape-paper, .side .tt-crt__screen { height: 260px; }
+  .lamps { width: auto; }
+  .lcd-input { font-size: 26px; }
+  .tt-coupler__label, .tt-coupler__cup:nth-child(2) { display: none; }
+  .tt-device__foot { grid-template-columns: minmax(0, 1fr); }
+  .tt-ladder { gap: 10px; padding: 10px; }
+  .who { grid-template-columns: minmax(0, 1fr); }
+  .phone__screen { height: 480px; }
+  .tt-emergency { padding: 14px; } .tt-emergency__text { font-size: 22px; line-height: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="app tt-root tt-desk" id="app">
+  <header class="bar">
+    <div class="bar__in">
+      <a class="brand" href="#home"><b>TELE</b>TYPE</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#tty" data-nav="tty" class="nav__go">Try the TTY</a>
+        <a href="#sam" data-nav="sam">Text as Sam</a>
+        <a href="#how" data-nav="how">How it works</a>
+        <a href="#settings" data-nav="settings">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══ HOME: what it is, who it is for, how to start ═══ -->
+  <main class="view wrap" id="view-home" aria-labelledby="home-h">
+    <section class="hero">
+      <div>
+        <span class="tt-dymo eyebrow">Kiroween 2026 · Resurrection</span>
+        <h1 class="h1" id="home-h">Back from the dead: the text telephone.</h1>
+        <p class="lede">Teletype keeps a 1960s TTY connected in 2026. Type <b>TO SAM HI GA</b> and Sam gets a text. Type <b>CALL PHARMACY GA</b> and an AI relay places the voice call. No smartphone, no human operator.</p>
+        <div class="cta">
+          <a class="tt-key tt-key--ga" href="#tty">Try the TTY<span class="tt-key__legend">Works in this browser</span></a>
+          <a class="tt-key tt-key--wide" href="#sam" style="min-width:200px">Text Grandma as Sam<span class="tt-key__legend">The family's side</span></a>
+        </div>
+      </div>
+      <section class="tt-device" aria-label="Example: a TTY printing a text from Sam">
+        <div class="tt-device__head"><span class="tt-badge">Teletype <small>TT-45</small></span><div class="tt-coupler" aria-hidden="true"><span class="tt-coupler__cup"></span><span class="tt-coupler__cup"></span><span class="tt-coupler__label">Acoustic coupler</span></div></div>
+        <div class="tt-tape"><div class="tt-tape__paper" style="max-height:none">
+          <span class="tt-tape__line tt-tape__line--you"><span class="tt-tape__who">YOU</span>TO SAM HI ITS GRANDMA <span class="tt-tape__ga">GA</span></span>
+          <span class="tt-tape__line tt-tape__line--them"><span class="tt-tape__who">SAM · SMS</span>HI GRAN! COMING SUNDAY? <span class="tt-tape__ga">GA</span></span>
+        </div></div>
+        <div class="tt-lcd" aria-hidden="true"><span class="tt-lcd__ghost">88888888888888888</span><span class="tt-lcd__text">SEE YOU THEN GA<span class="tt-lcd__cursor"></span></span></div>
+        <div class="tt-grille" aria-hidden="true"></div>
+      </section>
+    </section>
+
+    <section class="section" aria-labelledby="steps-h">
+      <div class="section__head"><h2 class="h2" id="steps-h">How a conversation goes</h2><p class="muted" style="margin:0">Nobody installs anything. The TTY stays a TTY, and family keeps using their phones.</p></div>
+      <div class="steps">
+        <article class="step"><span class="step__n">01</span><h3>Grandma types on her TTY</h3><p>Real tones go down a real phone line, exactly as they have since the 1960s.</p>
+          <div class="tt-tape"><div class="tt-tape__paper" style="max-height:none"><span class="tt-tape__line tt-tape__line--you"><span class="tt-tape__who">YOU</span>TO SAM HI <span class="tt-tape__ga">GA</span></span></div></div></article>
+        <article class="step"><span class="step__n">02</span><h3>Teletype listens and bridges</h3><p>It decodes the Baudot tones, checks for emergencies first, then sends a text or places a voice call.</p>
+          <div class="tt-ladder" aria-hidden="true"><div class="tt-ladder__col"><div class="tt-ladder__cells"><span class="tt-ladder__cell"></span><span class="tt-ladder__cell"></span><span class="tt-ladder__cell tt-ladder__cell--on"></span><span class="tt-ladder__cell tt-ladder__cell--on"></span><span class="tt-ladder__cell tt-ladder__cell--on"></span><span class="tt-ladder__cell tt-ladder__cell--on"></span></div><span class="tt-ladder__label">1400 HZ</span></div><div class="tt-ladder__col"><div class="tt-ladder__cells"><span class="tt-ladder__cell"></span><span class="tt-ladder__cell"></span><span class="tt-ladder__cell"></span><span class="tt-ladder__cell"></span><span class="tt-ladder__cell tt-ladder__cell--on"></span><span class="tt-ladder__cell tt-ladder__cell--on"></span></div><span class="tt-ladder__label">1800 HZ</span></div></div></article>
+        <article class="step"><span class="step__n">03</span><h3>Sam replies from any phone</h3><p>His reply prints on Grandma's paper, word for word, at her reading speed.</p>
+          <div class="tt-crt" style="padding:14px"><div class="tt-crt__screen" style="min-height:0;padding:16px 18px"><div class="tt-transcript"><div class="tt-line tt-line--in"><span class="tt-line__meta">SMS from Sam</span><span class="tt-line__body">Hi Gran! Coming Sunday?</span></div></div></div></div></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="who-h">
+      <div class="section__head"><h2 class="h2" id="who-h">Who it's for</h2><p class="muted" style="margin:0">The people who never switched, and the people they call.</p></div>
+      <ul class="who">
+        <li><b>DEAFBLIND READERS</b>Output paced for Braille TTYs, as slow as 10 words a minute, with pauses at sentence ends.</li>
+        <li><b>DEAF SENIORS</b>Keep the machine they know. No app, no smartphone, no new habits.</li>
+        <li><b>RURAL USERS</b>Works over an ordinary phone line, with no internet at home.</li>
+        <li><b>ANYONE IN AN OUTAGE</b>A battery-backed TTY may be the only phone that still works.</li>
+      </ul>
+    </section>
+
+    <section class="section safe" aria-label="Safety">
+      <span class="safe__mark" aria-hidden="true">911</span>
+      <p><b>Teletype never places or relays emergency calls.</b> If you type anything urgent it prints "FOR EMERGENCY HANG UP AND DIAL 911 NOW" right away. 911 centers answer TTY calls directly. <a href="#how" style="color:inherit">How Teletype stays safe</a></p>
+    </section>
+  </main>
+
+  <!-- ═══ TRY THE TTY: the machine first, the other side beside it ═══ -->
+  <main class="view wrap" id="view-tty" aria-labelledby="tty-h" hidden>
+    <div class="emu__intro">
+      <div><h1 class="h2" id="tty-h">You are Grandma. Type on the TTY.</h1><p id="lcd-help">Click the display and type, or use the keys. Press Enter or <b class="cmd">GA</b> to end your turn. Everything Teletype sends or hears shows on the right.</p></div>
+      <span class="tt-chip">Demo line · simulated, nothing is really sent</span>
+    </div>
+    <div class="emu">
+      <section class="tt-device tt-device--fixed" aria-labelledby="dev-h">
+        <h2 class="tt-sr" id="dev-h">TTY</h2>
+        <div id="banner-slot"></div>
+        <div class="tt-device__head"><span class="tt-badge">Teletype <small>TT-45 · Kiroween</small></span><div class="tt-coupler" aria-hidden="true"><span class="tt-coupler__cup"></span><span class="tt-coupler__cup"></span><span class="tt-coupler__label">Acoustic coupler · PCMU</span></div></div>
+        <div class="tt-tape" id="tape"><div class="tt-tape__paper" id="tape-paper" role="log" aria-live="polite" aria-label="Paper" tabindex="0"></div></div>
+        <label class="tt-lcd" for="lcd"><span class="tt-sr">Type here. Press Enter to send.</span><span class="tt-lcd__ghost" aria-hidden="true">8888888888888888888888</span><input class="lcd-input" id="lcd" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" aria-describedby="lcd-help"></label>
+        <div class="tt-device__row">
+          <div class="lamps">
+            <span class="tt-lamp" id="lamp-carrier" role="status"><span class="tt-lamp__led" aria-hidden="true"></span><span>Idle</span></span>
+            <span class="tt-lamp tt-lamp--on" id="lamp-turn"><span class="tt-lamp__led" aria-hidden="true"></span><span>Your turn</span></span>
+            <span class="tt-lamp tt-lamp--on" id="lamp-tones"><span class="tt-lamp__led" aria-hidden="true"></span><span>Tones on</span></span>
+          </div>
+          <div class="tt-ladder" id="ladder" role="group" aria-label="Line levels (simulated)"></div>
+        </div>
+        <div class="tt-device__keys" role="group" aria-label="On-screen keyboard"><div class="kb" id="kb"></div></div>
+        <div class="tt-device__foot">
+          <div class="tt-fader"><div class="tt-fader__head"><label class="tt-fader__label" for="wpm-tty">Print speed</label><output class="tt-fader__readout" id="wpm-tty-out" for="wpm-tty">25 WPM</output></div><input type="range" id="wpm-tty" data-bind="wpm" min="10" max="45" value="25"></div>
+          <button class="tt-toggle" type="button" role="switch" aria-checked="true" data-bind="tones"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Audible tones</span><span class="tt-toggle__state">ON</span></span></button>
+        </div>
+        <div class="tt-grille" aria-hidden="true"></div>
+      </section>
+      <aside class="side" aria-label="The other side of the line">
+        <section aria-labelledby="try-h">
+          <h2 class="tt-dymo" id="try-h" style="margin:0 0 12px">Try these</h2>
+          <div class="tries">
+            <button class="try" type="button" data-try="TO SAM HI ITS GRANDMA GA"><b>TO SAM HI ITS GRANDMA GA</b><span>Text your grandson. His reply prints here.</span></button>
+            <button class="try" type="button" data-try="CALL PHARMACY GA"><b>CALL PHARMACY GA</b><span>An AI relay calls for you and prints what they say.</span></button>
+            <button class="try" type="button" data-try="HELP GA"><b>HELP GA</b><span>The command list. Shows the emergency instruction first.</span></button>
+            <button class="try" type="button" data-try="SK"><b>SK</b><span>Hang up.</span></button>
+          </div>
+        </section>
+        <section class="tt-crt" aria-label="Hearing world">
+          <div class="tt-crt__screen" id="crt" role="log" aria-live="polite"><div class="tt-transcript" id="crt-lines"><div class="tt-line tt-line--system"><span class="tt-line__body">Line open. What the hearing world receives will show here.</span></div></div></div>
+          <div class="tt-crt__base"><span class="tt-dymo tt-dymo--hearing">Hearing world</span><span class="tt-lamp" id="lamp-call"><span class="tt-lamp__led" aria-hidden="true"></span><span>No call</span></span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ═══ TEXT AS SAM: the family's side ═══ -->
+  <main class="view wrap" id="view-sam" aria-labelledby="sam-h" hidden>
+    <div class="emu__intro"><div><h1 class="h2" id="sam-h">You are Sam. Text your grandmother.</h1><p>Family members use their normal phone. Teletype delivers to the TTY, and only from people on Grandma's contact list.</p></div><span class="tt-chip tt-chip--hearing">Sam · on Grandma's list</span></div>
+    <div class="sam">
+      <div class="phone" aria-label="Sam's phone">
+        <div class="phone__screen">
+          <div class="phone__top"><b>Grandma (TTY)</b><span>via Teletype · texts print on her paper</span></div>
+          <div class="thread" id="thread" role="log" aria-live="polite"></div>
+          <form class="compose" id="compose"><label class="tt-sr" for="sam-msg">Message to Grandma</label><input id="sam-msg" placeholder="Text message" autocomplete="off" value="See you Sunday! I'll bring the pie."><button type="submit">Send</button></form>
+        </div>
+      </div>
+      <section class="mirror" aria-labelledby="mirror-h">
+        <h2 class="tt-dymo" id="mirror-h" style="margin:0 0 14px">What Grandma's TTY prints</h2>
+        <div class="tt-tape"><div class="tt-tape__paper" id="mirror-paper" aria-hidden="true"></div></div>
+        <p class="muted" style="margin:14px 0 0">Your words print exactly as you wrote them, in capitals, at the speed she reads. Emoji and symbols her TTY can't print are replaced with <b class="cmd">?</b>. <a href="#tty" style="color:var(--ink)">Switch to Grandma's TTY</a> to reply as her.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ═══ HOW IT WORKS ═══ -->
+  <main class="view wrap" id="view-how" aria-labelledby="how-h" hidden>
+    <div class="section__head"><h1 class="h2" id="how-h">How it works</h1><p class="muted" style="margin:0">A TTY talks in 45.45-baud Baudot tones. Teletype is the bridge that understands them.</p></div>
+    <ol class="path" style="list-style:none;padding:0;margin:0">
+      <li class="node"><span class="tt-dymo">TTY</span><h3>Grandma types</h3><p>Each letter becomes tones: 1400 Hz for mark, 1800 Hz for space.</p></li>
+      <li class="node"><span class="tt-dymo">Line</span><h3>Phone line</h3><p>Plain G.711 audio, kept uncompressed so the tones survive.</p></li>
+      <li class="node"><span class="tt-dymo">Teletype</span><h3>Decode and guard</h3><p>Tones become text. The emergency guard runs before anything else.</p></li>
+      <li class="node"><span class="tt-dymo tt-dymo--hearing">Bridge</span><h3>Text or voice</h3><p>An SMS to a trusted contact, or an AI relay call that speaks her words.</p></li>
+      <li class="node"><span class="tt-dymo tt-dymo--hearing">Family</span><h3>They reply</h3><p>Texts and speech come back, verbatim, printed at her pace.</p></li>
+    </ol>
+    <section class="section" aria-labelledby="rules-h">
+      <div class="section__head"><h2 class="h2" id="rules-h">Three promises</h2></div>
+      <div class="rules">
+        <article class="tt-module"><h3 class="tt-module__tab">Never 911</h3><p>Teletype never places, relays or transfers an emergency call. Emergency words print the instruction to hang up and dial 911 within a second.</p><p class="muted">911 centers must accept TTY calls directly.</p></article>
+        <article class="tt-module"><h3 class="tt-module__tab">Word for word</h3><p>What people say and write prints exactly. Words the speech recognizer is unsure of are marked <b class="cmd">(?)</b>, never guessed.</p><p class="muted">Summaries exist only if you turn them on, and are labelled.</p></article>
+        <article class="tt-module tt-module--hearing"><h3 class="tt-module__tab">Private</h3><p>Calls are never recorded. Only trusted contacts can reach you. Waiting messages are encrypted and deleted after 7 days.</p><p class="muted">Logs keep times and events, never words.</p></article>
+      </div>
+    </section>
+    <section class="section safe" aria-label="Prototype status"><span class="safe__mark" aria-hidden="true">β</span><p><b>Teletype is a prototype</b>, not an FCC-certified relay service. This site simulates the line; nothing you type here is sent.</p></section>
+  </main>
+
+  <!-- ═══ SETTINGS ═══ -->
+  <main class="view wrap" id="view-settings" aria-labelledby="set-h" hidden>
+    <div class="section__head"><h1 class="h2" id="set-h">Settings</h1><p class="muted" style="margin:0">Changes apply right away, on this device.</p></div>
+    <div class="set-grid">
+      <section class="tt-module" aria-labelledby="s1"><h2 class="tt-module__tab" id="s1">Display</h2><div class="tt-stack">
+        <fieldset class="tt-selector"><legend>Finish</legend>
+          <label class="tt-selector__opt"><input type="radio" name="theme" value="auto"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Match my device</span><span class="tt-selector__hint">Dark or light</span></label>
+          <label class="tt-selector__opt"><input type="radio" name="theme" value="dark"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Dark</span><span class="tt-selector__hint">Black plastic</span></label>
+          <label class="tt-selector__opt"><input type="radio" name="theme" value="light"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Light</span><span class="tt-selector__hint">Beige plastic</span></label>
+          <label class="tt-selector__opt"><input type="radio" name="theme" value="contrast"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">High contrast</span><span class="tt-selector__hint">7:1 text</span></label>
+        </fieldset>
+        <fieldset class="tt-selector"><legend>Print style</legend>
+          <label class="tt-selector__opt"><input type="radio" name="print" value="classic"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Classic</span><span class="tt-selector__hint">Impact printer</span></label>
+          <label class="tt-selector__opt"><input type="radio" name="print" value="clear"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Clear</span><span class="tt-selector__hint">Easier to read</span></label>
+        </fieldset>
+        <div class="tt-row" style="gap:28px">
+          <button class="tt-toggle" type="button" role="switch" aria-checked="false" data-bind="large"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Large print</span><span class="tt-toggle__state">OFF</span></span></button>
+          <button class="tt-toggle" type="button" role="switch" aria-checked="true" data-bind="motion"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Printing animation</span><span class="tt-toggle__state">ON</span></span></button>
+        </div>
+      </div></section>
+      <section class="tt-module" aria-labelledby="s2"><h2 class="tt-module__tab" id="s2">Pacing</h2><div class="tt-stack">
+        <div class="tt-fader"><div class="tt-fader__head"><label class="tt-fader__label" for="wpm-set">Print speed</label><output class="tt-fader__readout" id="wpm-set-out" for="wpm-set">25 WPM</output></div><input type="range" id="wpm-set" data-bind="wpm" min="10" max="45" value="25" aria-describedby="wpm-help"><div class="tt-fader__scale" aria-hidden="true"><span>10</span><span>BRAILLE 15</span><span>30</span><span>45</span></div><p class="tt-fader__help" id="wpm-help" style="margin:0">How fast text prints on the paper. Nothing is skipped at any speed.</p></div>
+        <fieldset class="tt-selector"><legend>Reading profile</legend>
+          <label class="tt-selector__opt"><input type="radio" name="profile" value="standard"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Standard</span><span class="tt-selector__hint">Steady speed</span></label>
+          <label class="tt-selector__opt"><input type="radio" name="profile" value="braille"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Braille</span><span class="tt-selector__hint">15 wpm, pauses at sentence ends</span></label>
+        </fieldset>
+        <button class="tt-toggle" type="button" role="switch" aria-checked="true" data-bind="tones"><span class="tt-toggle__body" aria-hidden="true"></span><span class="tt-toggle__text"><span class="tt-toggle__name">Audible tones</span><span class="tt-toggle__state">ON</span></span></button>
+      </div></section>
+      <section class="tt-module tt-module--hearing" aria-labelledby="s3"><h2 class="tt-module__tab" id="s3">Trusted contacts</h2><p style="margin:0 0 16px;color:var(--ink-muted)">Only these people can text Grandma, and she can only text them.</p>
+        <ul class="set-list"><li><span><b>SAM</b><span class="set-sub">Grandson · ***-***-1234</span></span><span class="tt-chip">Texts</span></li><li><span><b>PHARMACY</b><span class="set-sub">Main Street Pharmacy · ***-***-0190</span></span><span class="tt-chip">Calls</span></li></ul>
+        <p class="muted" style="margin:14px 0 0;font-size:14px">Adding contacts is turned off in this demo.</p></section>
+      <section class="tt-module" aria-labelledby="s4"><h2 class="tt-module__tab" id="s4">Privacy</h2>
+        <ul class="set-notes"><li>Call audio is never recorded.</li><li>Waiting messages are encrypted and deleted after 7 days.</li><li>Phone numbers are masked everywhere except your contact list.</li><li>Every relayed call starts with: "This is an automated text relay call for a deaf caller."</li></ul>
+        <span class="tt-chip">Prototype · not FCC certified</span></section>
+    </div>
+  </main>
+
+  <footer class="foot"><span>Teletype · prototype, not an FCC-certified relay service</span><span>For emergencies, hang up and dial 911 from your TTY.</span></footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement, app = document.getElementById('app'), hostTheme = root.getAttribute('data-theme');
+  var store = { get: function (k) { try { return localStorage.getItem('tt.' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('tt.' + k, v); } catch (e) {} } };
+  var S = { theme: store.get('theme') || 'auto', print: store.get('print') || 'classic', large: store.get('large') === '1', motion: store.get('motion') !== '0', wpm: +(store.get('wpm') || 25), tones: store.get('tones') !== '0', profile: store.get('profile') || 'standard' };
+
+  /* ── Routing ─────────────────────────────────────────── */
+  var views = ['home', 'tty', 'sam', 'how', 'settings'];
+  function route() {
+    var v = current;
+    views.forEach(function (n) { document.getElementById('view-' + n).hidden = n !== v; });
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0, 0);
+    if (v === 'tty') setTimeout(function () { lcd.focus({ preventScroll: true }); }, 0);
+    if (v === 'sam') renderThread();
+  }
+  var current = 'home';
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (!a) return; var v = a.getAttribute('href').slice(1); if (views.indexOf(v) < 0) return; e.preventDefault(); current = v; route(); });
+
+  /* ── Settings ────────────────────────────────────────── */
+  var tape = document.getElementById('tape');
+  function applySettings() {
+    if (S.theme === 'auto') { if (hostTheme) root.setAttribute('data-theme', hostTheme); else root.removeAttribute('data-theme'); } else root.setAttribute('data-theme', S.theme);
+    tape.classList.toggle('tt-tape--clear', S.print === 'clear');
+    tape.classList.toggle('tt-tape--large', S.large);
+    document.querySelector('.mirror .tt-tape').classList.toggle('tt-tape--clear', S.print === 'clear');
+    app.setAttribute('data-motion', S.motion ? 'on' : 'off');
+    document.querySelectorAll('input[name=theme]').forEach(function (r) { r.checked = r.value === S.theme; });
+    document.querySelectorAll('input[name=print]').forEach(function (r) { r.checked = r.value === S.print; });
+    document.querySelectorAll('input[name=profile]').forEach(function (r) { r.checked = r.value === S.profile; });
+    document.querySelectorAll('[data-bind=wpm]').forEach(function (i) { i.value = S.wpm; var o = document.getElementById(i.id + '-out'); if (o) o.textContent = S.wpm + ' WPM'; });
+    document.querySelectorAll('.tt-toggle[data-bind]').forEach(function (t) { var on = !!S[t.getAttribute('data-bind')]; t.setAttribute('aria-checked', String(on)); t.querySelector('.tt-toggle__state').textContent = on ? 'ON' : 'OFF'; });
+    setLamp('lamp-tones', S.tones ? 'on' : '', S.tones ? 'Tones on' : 'Tones off');
+  }
+  function save(k, v) { S[k] = v; store.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)); applySettings(); }
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'theme') save('theme', t.value);
+    if (t.name === 'print') save('print', t.value);
+    if (t.name === 'profile') { save('profile', t.value); if (t.value === 'braille') save('wpm', 15); }
+  });
+  document.addEventListener('input', function (e) { if (e.target.getAttribute('data-bind') === 'wpm') save('wpm', +e.target.value); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.tt-toggle[data-bind]'); if (t) { var k = t.getAttribute('data-bind'); save(k, !S[k]); }
+  });
+
+  /* ── Lamps and meter ─────────────────────────────────── */
+  function setLamp(id, state, text) { var l = document.getElementById(id); if (!l) return; l.className = 'tt-lamp' + (state ? ' tt-lamp--' + state : ''); l.lastElementChild.textContent = text; }
+  var ladder = document.getElementById('ladder');
+  function drawLadder(mark, space) {
+    var cols = [['MARK', mark, mark ? '1400' : '----'], ['SPACE', space, space ? '1800' : '----'], ['SNR', mark || space ? 9 : 0, mark || space ? '21dB' : '--'], ['CONF', mark || space ? 8 : 0, mark || space ? '.94' : '--']];
+    ladder.innerHTML = cols.map(function (c) { var cells = ''; for (var i = 9; i >= 0; i--) cells += '<span class="tt-ladder__cell' + (i < c[1] ? (i >= 8 ? ' tt-ladder__cell--hot' : ' tt-ladder__cell--on') : '') + '"></span>'; return '<div class="tt-ladder__col" role="meter" aria-label="' + c[0] + '" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' + c[1] + '"><div class="tt-ladder__cells" aria-hidden="true">' + cells + '</div><span class="tt-ladder__value">' + c[2] + '</span><span class="tt-ladder__label">' + c[0] + '</span></div>'; }).join('');
+  }
+  drawLadder(0, 0);
+  var carrierTimer;
+  function carrier() { setLamp('lamp-carrier', 'on', 'Carrier'); clearTimeout(carrierTimer); carrierTimer = setTimeout(function () { setLamp('lamp-carrier', '', 'Idle'); drawLadder(0, 0); }, 900); }
+
+  /* ── Real Baudot tones (45.45 baud, 1400/1800 Hz) ─────── */
+  var LTRS = { A: 3, B: 25, C: 14, D: 9, E: 1, F: 13, G: 26, H: 20, I: 6, J: 11, K: 15, L: 18, M: 28, N: 12, O: 24, P: 22, Q: 23, R: 10, S: 5, T: 16, U: 7, V: 30, W: 19, X: 29, Y: 21, Z: 17 };
+  var FIGS = { '1': 23, '2': 19, '3': 1, '4': 10, '5': 16, '6': 21, '7': 7, '8': 6, '9': 24, '0': 22, '-': 3, '$': 9, '!': 13, '&': 26, '#': 20, "'": 11, '(': 15, ')': 18, '"': 17, '/': 29, ':': 14, ';': 30, '?': 25, ',': 12, '.': 28 };
+  var shift = 'L', ac = null, toneEnd = 0, BIT = 1 / 45.45;
+  function codesFor(ch) {
+    var out = [];
+    if (ch === ' ') { out.push(4); shift = 'L'; return out; }
+    if (LTRS[ch] != null) { if (shift !== 'L') { out.push(31); shift = 'L'; } out.push(LTRS[ch]); }
+    else if (FIGS[ch] != null) { if (shift !== 'F') { out.push(27); shift = 'F'; } out.push(FIGS[ch]); }
+    return out;
+  }
+  function playChars(text) {
+    if (!S.tones) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    if (ac.state === 'suspended') ac.resume();
+    var now = ac.currentTime, t = Math.max(now + 0.02, toneEnd);
+    var osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = 'sine'; g.gain.value = 0; osc.connect(g); g.connect(ac.destination);
+    var start = t;
+    if (toneEnd < now) { osc.frequency.setValueAtTime(1400, t); t += 0.15; }
+    var any = false;
+    text.split('').forEach(function (ch) { codesFor(ch).forEach(function (c) { any = true; osc.frequency.setValueAtTime(1800, t); t += BIT; for (var b = 0; b < 5; b++) { osc.frequency.setValueAtTime((c >> b) & 1 ? 1400 : 1800, t); t += BIT; } osc.frequency.setValueAtTime(1400, t); t += BIT * 1.5; }); });
+    if (!any) return;
+    g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(0.07, start + 0.01); g.gain.setValueAtTime(0.07, t); g.gain.linearRampToValueAtTime(0, t + 0.02);
+    osc.start(start); osc.stop(t + 0.03); toneEnd = t;
+  }
+
+  /* ── Paper and printer ───────────────────────────────── */
+  var paper = document.getElementById('tape-paper'), mirror = document.getElementById('mirror-paper');
+  var queue = [], printing = false;
+  var CHARSET = /[A-Z0-9 \-$!&#'()"\/:;?,.]/;
+  function ttyText(s) { return s.toUpperCase().split('').map(function (c) { return CHARSET.test(c) ? c : (c === '\n' ? ' ' : '?'); }).join('').replace(/\s+/g, ' ').trim(); }
+  function addLine(kind, who, html) {
+    var el = document.createElement('span'); el.className = 'tt-tape__line' + (kind ? ' tt-tape__line--' + kind : '');
+    el.innerHTML = '<span class="tt-tape__who">' + who + '</span>'; paper.appendChild(el);
+    var m = el.cloneNode(true); mirror.appendChild(m);
+    if (html != null) { el.insertAdjacentHTML('beforeend', html); m.insertAdjacentHTML('beforeend', html); }
+    paper.scrollTop = paper.scrollHeight; mirror.scrollTop = mirror.scrollHeight;
+    return [el, m];
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function decorate(s) { return esc(s).replace(/\bGA\b(?=\s*$)/, '<span class="tt-tape__ga">GA</span>').replace(/\[\?(\w+)\]/g, '<span class="tt-tape__ghost">$1</span> <span class="tt-tape__uncertain">(?)</span>'); }
+  function print(kind, who, text, done) { queue.push({ kind: kind, who: who, text: text, done: done }); if (!printing) next(); }
+  function next() {
+    var job = queue.shift(); if (!job) { printing = false; setLamp('lamp-turn', 'on', 'Your turn'); return; }
+    printing = true; setLamp('lamp-turn', '', 'Their turn');
+    var plain = job.text.replace(/\[\?(\w+)\]/g, '$1 (?)');
+    var els = addLine(job.kind, job.who, null), i = 0;
+    var instant = !S.motion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cps = S.wpm * 5 / 60;
+    function finish() { els.forEach(function (e) { e.lastChild && e.lastChild.nodeType === 3 && e.removeChild(e.lastChild); e.insertAdjacentHTML('beforeend', decorate(job.text)); }); paper.scrollTop = paper.scrollHeight; if (job.done) job.done(); setTimeout(next, 250); }
+    if (instant) { finish(); return; }
+    var txt = [document.createTextNode(''), document.createTextNode('')]; els[0].appendChild(txt[0]); els[1].appendChild(txt[1]);
+    (function step() {
+      if (i >= plain.length) { finish(); return; }
+      var ch = plain[i++]; txt[0].data += ch; txt[1].data += ch;
+      if (job.kind === 'them') { playChars(ch); drawLadder(ch === ' ' ? 2 : 6, ch === ' ' ? 2 : 4); carrier(); }
+      paper.scrollTop = paper.scrollHeight;
+      var d = 1000 / cps; if (S.profile === 'braille' && /[.!?]/.test(ch)) d += 900;
+      setTimeout(step, d);
+    })();
+  }
+
+  /* ── Hearing-world screen ────────────────────────────── */
+  var crtLines = document.getElementById('crt-lines'), crt = document.getElementById('crt');
+  function stamp() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function crtLine(kind, meta, body) { var d = document.createElement('div'); d.className = 'tt-line tt-line--' + kind; d.innerHTML = (meta ? '<span class="tt-line__meta">' + esc(meta) + '</span>' : '') + '<span class="tt-line__body">' + esc(body) + '</span>'; crtLines.appendChild(d); crt.scrollTop = crt.scrollHeight; }
+
+  /* ── Emergency guard (runs before every command) ──────── */
+  var PHRASES = ['HELP', 'EMERGENCY', '911', 'FIRE', 'AMBULANCE', 'POLICE', 'CANT BREATHE', 'CAN NOT BREATHE', 'FALLEN', 'FELL', 'HEART ATTACK', 'STROKE', 'CHEST PAIN', 'BLEEDING', 'OVERDOSE', 'SUICIDE', 'NINE ONE ONE'];
+  function isEmergency(s) {
+    var words = ' ' + s.toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/(.)\1{2,}/g, '$1').replace(/\s+/g, ' ') + ' ';
+    if (PHRASES.some(function (p) { return words.indexOf(' ' + p + ' ') >= 0; })) return true;
+    var digits = s.replace(/[^0-9]/g, '');
+    return /(^|[^0-9])(1?911|112|999|000)([^0-9]|$)/.test(s.replace(/[\s.\-()+]/g, '')) || ['911', '1911', '112', '999', '000'].indexOf(digits) >= 0;
+  }
+  var bannerSlot = document.getElementById('banner-slot');
+  function emergency() {
+    bannerSlot.innerHTML = '<div class="tt-emergency" role="alert"><span class="tt-emergency__mark" aria-hidden="true">911</span><div><div class="tt-emergency__text">For emergency hang up and dial 911 now</div><div class="tt-emergency__sub">Teletype never places or relays emergency calls. 911 centers answer TTY calls directly.</div></div></div>';
+    addLine('', 'TELETYPE', decorate('FOR EMERGENCY HANG UP AND DIAL 911 NOW')); /* immediate: never waits behind the printer queue */
+    crtLine('system', '', 'Guard fired ' + stamp() + '. No call placed. Message text is not logged.');
+  }
+
+  /* ── Commands ────────────────────────────────────────── */
+  var call = null, samTurn = 0;
+  var SAM = ['Hi Gran! All good here. Coming Sunday?', 'Yes, I will bring the pie.', 'Love you too, Gran.'];
+  var PHARM = ['Main Street Pharmacy, how can I help you?', 'Your refill is ready for pickup after [?three].', 'You are welcome. Goodbye.'];
+  var thread = [{ from: 'sam', text: 'Hi Gran, are you around today?', at: '09:12' }];
+  function send(raw) {
+    var line = ttyText(raw); if (!line) return;
+    bannerSlot.innerHTML = '';
+    var body = line.replace(/\s*\bGA$/, '').trim();
+    var withGa = /\bSK$/.test(line) ? line : (/\bGA$/.test(line) ? line : line + ' GA');
+    var emer = isEmergency(body);
+    if (emer) emergency();
+    addLine('you', 'YOU', decorate(withGa));
+    var m;
+    if (/^SK( SK)?$/.test(body)) {
+      if (call) { crtLine('system', '', 'Call ended.'); call = null; setLamp('lamp-call', '', 'No call'); }
+      print('', 'TELETYPE', 'GOODBYE SK SK'); return;
+    }
+    if (/^HELP\b/.test(body)) { print('', 'TELETYPE', 'COMMANDS: TO SAM <MESSAGE> GA / CALL PHARMACY GA / MORE GA / SK GA'); return; }
+    if (/^MORE$/.test(body)) { print('', 'TELETYPE', 'NOTHING TO EXPAND. EVERYTHING ABOVE IS WORD FOR WORD GA'); return; }
+    if ((m = body.match(/^TO (\w+)\s*(.*)$/))) {
+      if (m[1] !== 'SAM') { print('', 'TELETYPE', m[1] + ' IS NOT ON YOUR CONTACT LIST GA'); return; }
+      if (!m[2]) { print('', 'TELETYPE', 'WHAT SHOULD I SEND TO SAM Q GA'); return; }
+      var msg = m[2];
+      thread.push({ from: 'gran', text: msg, at: stamp() }); renderThread();
+      crtLine('out', 'SMS to Sam · ' + stamp(), msg);
+      print('', 'TELETYPE', 'SENT TO SAM GA', function () { setTimeout(function () { samSays(SAM[samTurn++ % SAM.length]); }, 1800); });
+      return;
+    }
+    if ((m = body.match(/^CALL\s+(.+)$/))) {
+      if (isEmergency(m[1])) return; /* guard already printed; never dial */
+      if (m[1] !== 'PHARMACY') { print('', 'TELETYPE', 'IN THIS DEMO YOU CAN CALL PHARMACY GA'); return; }
+      call = { step: 0 }; setLamp('lamp-call', 'on', 'Voice call');
+      crtLine('system', '', 'Calling Main Street Pharmacy ***-***-0190.');
+      print('them', 'RELAY', 'CALLING PHARMACY. ANNOUNCING RELAY', function () {
+        crtLine('system', '', 'Relay announced: "This is an automated text relay call for a deaf caller."');
+        pharmSays();
+      });
+      return;
+    }
+    if (emer) return;
+    if (call) { crtLine('out', 'Spoken for Grandma · ' + stamp(), sentence(body)); setTimeout(pharmSays, 1500); return; }
+    print('', 'TELETYPE', 'TRY: TO SAM HI GA OR CALL PHARMACY GA');
+  }
+  function sentence(s) { s = s.toLowerCase().replace(/\bq$/, '?'); return s.charAt(0).toUpperCase() + s.slice(1) + (/[.?!]$/.test(s) ? '' : '.'); }
+  function pharmSays() {
+    if (!call) return; var t = PHARM[Math.min(call.step++, PHARM.length - 1)];
+    crtLine('in', 'Heard · Pharmacy · ' + stamp(), t.replace(/\[\?(\w+)\]/g, '$1 (?)'));
+    print('them', 'PHARMACY · VOICE', ttyText(t.replace(/\[\?(\w+)\]/g, 'QQ$1QQ')).replace(/QQ(\w+)QQ/g, '[?$1]') + ' GA');
+  }
+  function samSays(text) {
+    thread.push({ from: 'sam', text: text, at: stamp() }); renderThread();
+    crtLine('in', 'SMS from Sam · ' + stamp(), text);
+    print('them', 'SAM · SMS', ttyText(text) + ' GA');
+  }
+
+  /* ── Sam's phone ─────────────────────────────────────── */
+  var threadEl = document.getElementById('thread');
+  function renderThread() { threadEl.innerHTML = thread.map(function (m) { return '<div class="bub bub--' + (m.from === 'sam' ? 'out' : 'in') + '">' + esc(m.text) + '<small>' + (m.from === 'sam' ? 'You' : 'Grandma') + ' · ' + m.at + '</small></div>'; }).join(''); threadEl.scrollTop = threadEl.scrollHeight; }
+  document.getElementById('compose').addEventListener('submit', function (e) {
+    e.preventDefault(); var i = document.getElementById('sam-msg'); var v = i.value.trim(); if (!v) return;
+    samSays(v); i.value = '';
+  });
+
+  /* ── Keyboard and display ────────────────────────────── */
+  var lcd = document.getElementById('lcd');
+  var rows = [['QWERTYUIOP', 0], ['ASDFGHJKL', 14], ['ZXCVBNM', 28]];
+  var FIG = { Q: '1', W: '2', E: '3', R: '4', T: '5', Y: '6', U: '7', I: '8', O: '9', P: '0', A: '-', S: 'BEL', D: '$', F: '!', G: '&', H: '#', J: "'", K: '(', L: ')', Z: '"', X: '/', C: ':', V: ';', B: '?', N: ',', M: '.' };
+  document.getElementById('kb').innerHTML = rows.map(function (r) { return '<div class="kb-row" style="--off:' + r[1] + 'px">' + r[0].split('').map(function (k) { return '<button class="tt-key" type="button" data-k="' + k + '">' + k + '<span class="tt-key__legend">' + FIG[k] + '</span></button>'; }).join('') + '</div>'; }).join('') +
+    '<div class="kb-row"><button class="tt-key tt-key--named" type="button" data-k="BS">←<span class="tt-key__legend">Erase</span></button><button class="tt-key tt-key--wide" type="button" data-k=" ">Space</button><button class="tt-key tt-key--sk" type="button" data-k="SK">SK<span class="tt-key__legend">Hang up</span></button><button class="tt-key tt-key--ga" type="button" data-k="GA">GA<span class="tt-key__legend">Your turn</span></button></div>';
+  var last = '';
+  lcd.addEventListener('input', function () { var v = lcd.value.toUpperCase(); if (v.length > last.length && v.indexOf(last) === 0) { playChars(v.slice(last.length)); drawLadder(6, 4); carrier(); } lcd.value = v; last = v; });
+  lcd.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+  function commit(extra) { var v = (lcd.value + (extra || '')).trim(); lcd.value = ''; last = ''; if (v) send(v); }
+  document.getElementById('kb').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]'); if (!b) return; var k = b.getAttribute('data-k');
+    if (k === 'BS') lcd.value = lcd.value.slice(0, -1);
+    else if (k === 'GA') { playChars(' GA'); commit(/\bGA$/.test(lcd.value.trim()) ? '' : ' GA'); }
+    else if (k === 'SK') { playChars(' SK'); commit(' SK'); }
+    else { lcd.value += k; playChars(k); drawLadder(6, 4); carrier(); }
+    last = lcd.value; lcd.focus({ preventScroll: true });
+  });
+  document.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { var t = b.getAttribute('data-try'); lcd.value = t; playChars(t); carrier(); setTimeout(function () { commit(); }, 350); }); });
+
+  /* ── Start ───────────────────────────────────────────── */
+  addLine('', 'TELETYPE', decorate('LINE OPEN. TYPE TO SAM HI GA OR CALL PHARMACY GA'));
+  applySettings(); route(); renderThread();
+})();
+</script>
+
+</body>
+</html>

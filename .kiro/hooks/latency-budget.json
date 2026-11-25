@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "latency-budget",
+      "description": "Measures typed-text-to-spoken and spoken-to-printed latency on recorded fixtures whenever the agent saves a file in server/relay/.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])server[\\\\/]relay[\\\\/]",
+      "action": { "type": "command", "command": "npm run --if-present bench:latency" },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

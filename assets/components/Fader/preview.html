@@ -1,0 +1,15 @@
+<!-- @dsCard group="Controls" height=170 subtitle="Pacing slider, 10 to 45 wpm" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Fader — preview</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;700&family=VT323&display=swap">
+<style>html,body{margin:0;background:var(--void)} body{padding:28px 24px}</style>
+</head>
+<body class="tt-root">
+<div class="tt-fader">
+  <div class="tt-fader__head"><label class="tt-fader__label" for="wpm">Print speed</label><output class="tt-fader__readout" for="wpm" id="wpm-out">25 WPM</output></div>
+  <input type="range" id="wpm" min="10" max="45" step="1" value="25" aria-describedby="wpm-help" oninput="document.getElementById('wpm-out').textContent=this.value+' WPM'">
+  <div class="tt-fader__scale" aria-hidden="true"><span>10</span><span>BRAILLE 15</span><span>30</span><span>45</span></div>
+  <p class="tt-fader__help" id="wpm-help" style="margin:0">How fast text prints on your tape. Nothing is skipped at any speed.</p>
+</div>
+</body>
+</html>

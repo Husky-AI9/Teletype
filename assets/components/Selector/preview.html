@@ -1,0 +1,15 @@
+<!-- @dsCard group="Controls" height=230 subtitle="Mode dial as a radio group with LEDs" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Selector — preview</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;700&family=VT323&display=swap">
+<style>html,body{margin:0;background:var(--void)} body{padding:28px 24px}</style>
+</head>
+<body class="tt-root">
+<fieldset class="tt-selector" style="max-width:420px">
+  <legend>Line mode</legend>
+  <label class="tt-selector__opt"><input type="radio" name="mode" value="loop"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Loopback</span><span class="tt-selector__hint">Tones stay on this device</span></label>
+  <label class="tt-selector__opt"><input type="radio" name="mode" value="call" checked><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Live call</span><span class="tt-selector__hint">Real phone line</span></label>
+  <label class="tt-selector__opt"><input type="radio" name="mode" value="data"><span class="tt-selector__led" aria-hidden="true"></span><span class="tt-selector__name">Data fallback</span><span class="tt-selector__hint">Text over data, tones still play</span></label>
+</fieldset>
+</body>
+</html>
