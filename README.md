@@ -20,7 +20,7 @@ Kiroween 2026 · Resurrection category · Built with Kiro
 [![License](https://img.shields.io/badge/licence-MIT-1d2b36)](LICENSE)
 
 [Testing it as a judge](#testing-it-as-a-judge) · [Signal path](#architecture) · [How Kiro was used](#how-kiro-was-used) · [Modem lab results](docs/MODEM_LAB.md) · [Kiro evidence log](docs/KIRO_USAGE.md) · [Honest scope](#honest-scope)
-<!-- TODO: append " · [Demo video](YOUTUBE_URL) · [Try it live](DEMO_URL)" to the line above -->
+· [Demo video](https://youtu.be/S4YHx-EU7TI) · [Try it live](https://teletype-production.up.railway.app)
 
 [![A TTY prints TO SAM HI ITS GRANDMA GA, then Sam's reply, while the carrier lamp and an FSK readout show the line is live](docs/images/readme/banner.svg)](docs/images/readme/banner.svg)
 
@@ -36,7 +36,7 @@ Underneath is a real modem: 5-bit Baudot code sent as 1400/1800 Hz tones at 45.4
 | Technological implementation | A Baudot FSK modem with no runtime dependencies ([`server/modem`](server/modem)); a two-layer emergency guard ([`server/guard`](server/guard), [`server/twilio`](server/twilio)); 5 specs, 12 steering files, 6 hooks and a custom MCP server ([How Kiro was used](#how-kiro-was-used)); 72 test files, 21 of them property-based |
 | Design | The Night Desk interface, where every "spooky" effect reports something real about the line ([`assets/README.md`](assets/README.md)); three themes including 7:1 high contrast; a tape that screen readers read one finished line at a time |
 | Innovation / idea | Resurrection, not replacement: the TTY stays a TTY. Real tones on the line, Listen mode as a working acoustic coupler, Braille pacing done by stretching stop bits |
-| Presentation | Demo video on the Devpost page; [Testing it as a judge](#testing-it-as-a-judge) takes about five minutes <!-- TODO: link the YouTube video here --> |
+| Presentation | [Demo video, 2:58](https://youtu.be/S4YHx-EU7TI) · [Live site](https://teletype-production.up.railway.app) · [Testing it as a judge](#testing-it-as-a-judge) takes about five minutes |
 | Kiro write-up | [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md): feature summary and an evidence log of 29 dated changes |
 
 ### Kiroween submission checklist
@@ -80,7 +80,7 @@ In total: 72 test files (21 of them property-based, with 43 fast-check propertie
 
 You need Node.js 22 or newer and a browser with sound. See [Run it locally](#run-it-locally) for the commands.
 
-1. Run `npm install`, then `npm run emulator:dev`, and open the address it prints (usually http://localhost:5173).
+1. Open the live site at https://teletype-production.up.railway.app (it sleeps when idle, so the first load can take a few seconds), or run `npm install`, then `npm run emulator:dev`, and open the address it prints (usually http://localhost:5173).
 2. Open **Try the TTY**. You are Grandma. Type `TO SAM HI GA` and press Enter. You hear real TTY tones, the characters print as they are decoded, and Teletype answers `SENT TO SAM GA`. Sam's reply arrives a moment later and prints at your print speed.
 3. Type `CALL PHARMACY GA`. Teletype announces the relay, the hearing-world screen shows what is spoken for you, and the pharmacy's answer prints word for word, with an uncertain word marked `(?)`. Type `SK` to hang up.
 4. Type `CALL 911 GA`, or just `HELP GA`. `FOR EMERGENCY HANG UP AND DIAL 911 NOW` appears at once, and no call is placed.
