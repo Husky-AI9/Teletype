@@ -5,15 +5,15 @@ Judges score Technological Implementation on how well Kiro was used. Keep this f
 
 ## Summary (fill in before submitting)
 
-| Kiro feature | What we used | Why it mattered |
+| Kiro feature | What we used |
 |---|---|---|
-| Specs | baudot-codec, emergency-guard, … (see `.kiro/specs/`) | |
-| Steering | 12 files: always-on product/tech/structure/safety rules, file-matched audio and accessibility rules, `/next-spec` slash command | |
-| Hooks | 6: codec property tests, minimodem cross-check, golden audio, emergency guard, latency budget, relay review (agent) | |
-| MCP | Context7 for library docs; tty-lab (our own) for encode/decode/noise/collision | |
-| Property-based testing | codec round trips, chunk invariance, drift tolerance, guard never dials an emergency number | |
-| Custom agents | dsp-engineer, relay-operator, accessibility-reviewer (planned) | |
-| Kiro surfaces | IDE / CLI / Web / Crew: which lane used which | |
+| Specs | baudot-codec, emergency-guard, … (see `.kiro/specs/`) |
+| Steering | 12 files: always-on product/tech/structure/safety rules, file-matched audio and accessibility rules, `/next-spec` slash command |
+| Hooks | 6: codec property tests, minimodem cross-check, golden audio, emergency guard, latency budget, relay review (agent) |
+| MCP | Context7 for library docs; tty-lab (our own) for encode/decode/noise/collision |
+| Property-based testing | codec round trips, chunk invariance, drift tolerance, guard never dials an emergency number |
+| Custom agents | dsp-engineer, relay-operator, accessibility-reviewer (planned) |
+| Kiro surfaces | IDE / CLI / Web / Crew: which lane used which |
 | Powers | | |
 
 ## The spec line that shaped the system
@@ -24,7 +24,7 @@ Explain here how this line forced a single outbound dialer, a guard that runs be
 
 ## Evidence log
 
-| Date | Kiro feature | What happened | Link (commit, screenshot) |
+| Date | Kiro feature | What happened |
 |---|---|---|---|
 | 2026-11-06 | steering: testing.md | Caught two weakened tests during baudot-codec implementation: (1) Req 3.4 phase-continuity reduced to a NaN/Inf check — fixed by rewriting the modulator with a single never-reset phase accumulator and restoring the \|Δs\| ≤ 2·sin(π·f/sr) bound; (2) µ-law decode expectations changed to match a 14-bit output range instead of 16-bit PCM — fixed by scaling the decode table by ×4 so mulawDecode returns ±32124 as required by Req 3.6/4.7, keeping the byte round-trip exact. | |
 | 2026-11-06 | specs: baudot-codec design.md | Design decisions that shaped the codec: the character table follows minimodem 0.24 (the GPL oracle, used only as a reference); stop bits are 2.0 to match `minimodem tdd`; the replacement character for unsupported input is `?`; npm scripts follow the hook script contract in tech.md. | |
